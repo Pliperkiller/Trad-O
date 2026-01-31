@@ -1,0 +1,538 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-secondary, #1e1e2e);
+  border-top: 1px solid var(--border-color, #313244);
+  min-height: 120px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-color, #313244);
+}
+
+.title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary, #a6adc8);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+}
+
+.resetButton {
+  padding: 4px 12px;
+  background: rgba(243, 139, 168, 0.2);
+  border: 1px solid #f38ba8;
+  border-radius: 4px;
+  color: #f38ba8;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.resetButton:hover {
+  background: rgba(243, 139, 168, 0.3);
+}
+
+.clearFiltersButton {
+  padding: 4px 12px;
+  background: rgba(137, 180, 250, 0.2);
+  border: 1px solid #89b4fa;
+  border-radius: 4px;
+  color: #89b4fa;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clearFiltersButton:hover {
+  background: rgba(137, 180, 250, 0.3);
+}
+
+/* Filtros */
+.filtersRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-color, #313244);
+  flex-wrap: wrap;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filterLabel {
+  font-size: 11px;
+  color: var(--text-muted, #6c7086);
+  text-transform: uppercase;
+}
+
+.filterSelect {
+  padding: 4px 8px;
+  background: var(--bg-tertiary, #313244);
+  border: 1px solid var(--border-color, #313244);
+  border-radius: 4px;
+  color: var(--text-primary, #cdd6f4);
+  font-size: 12px;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+.filterSelect:hover {
+  border-color: var(--accent-color, #89b4fa);
+}
+
+.filterSelect:focus {
+  outline: none;
+  border-color: var(--accent-color, #89b4fa);
+}
+
+.filterToggleGroup {
+  display: flex;
+  gap: 2px;
+  background: var(--bg-tertiary, #313244);
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.filterToggle {
+  padding: 4px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  color: var(--text-muted, #6c7086);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filterToggle:hover {
+  color: var(--text-primary, #cdd6f4);
+}
+
+.filterToggle.active {
+  background: var(--bg-hover, #45475a);
+  color: var(--text-primary, #cdd6f4);
+}
+
+.filterToggle.winner.active {
+  background: rgba(166, 227, 161, 0.2);
+  color: #a6e3a1;
+}
+
+.filterToggle.loser.active {
+  background: rgba(243, 139, 168, 0.2);
+  color: #f38ba8;
+}
+
+.filterToggle.long.active {
+  background: rgba(166, 227, 161, 0.2);
+  color: #a6e3a1;
+}
+
+.filterToggle.short.active {
+  background: rgba(243, 139, 168, 0.2);
+  color: #f38ba8;
+}
+
+.exportButton {
+  margin-left: auto;
+  padding: 6px 14px;
+  background: rgba(166, 227, 161, 0.2);
+  border: 1px solid #a6e3a1;
+  border-radius: 4px;
+  color: #a6e3a1;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exportButton:hover:not(:disabled) {
+  background: rgba(166, 227, 161, 0.3);
+}
+
+.exportButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Estadísticas */
+.statsRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 16px;
+  background: var(--bg-primary, #11111b);
+  border-bottom: 1px solid var(--border-color, #313244);
+}
+
+.statsItem {
+  font-size: 12px;
+  color: var(--text-secondary, #a6adc8);
+}
+
+.statsItem strong {
+  color: var(--text-primary, #cdd6f4);
+}
+
+.statsDivider {
+  color: var(--text-muted, #6c7086);
+}
+
+.winnersStats strong {
+  color: #a6e3a1;
+}
+
+.losersStats strong {
+  color: #f38ba8;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 16px;
+  flex: 1;
+}
+
+/* Navigation controls */
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.navButton {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tertiary, #313244);
+  border: 1px solid var(--border-color, #313244);
+  border-radius: 8px;
+  color: var(--text-primary, #cdd6f4);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.navButton:hover:not(:disabled) {
+  background: var(--bg-hover, #252535);
+  border-color: var(--accent-color, #89b4fa);
+}
+
+.navButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.counter {
+  min-width: 100px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary, #cdd6f4);
+}
+
+.counterMuted {
+  color: var(--text-muted, #6c7086);
+}
+
+/* Trade details */
+.tradeDetails {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 16px;
+  background: var(--bg-primary, #11111b);
+  border-radius: 8px;
+}
+
+.tradeHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+  min-width: 120px;
+}
+
+.positionType {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.positionType.long {
+  color: #a6e3a1;
+}
+
+.positionType.short {
+  color: #f38ba8;
+}
+
+.pnl {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pnl.positive {
+  color: #a6e3a1;
+}
+
+.pnl.negative {
+  color: #f38ba8;
+}
+
+.tradeInfo {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px 16px;
+}
+
+.infoRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.infoLabel {
+  font-size: 10px;
+  color: var(--text-muted, #6c7086);
+  text-transform: uppercase;
+}
+
+.infoValue {
+  font-size: 12px;
+  color: var(--text-primary, #cdd6f4);
+}
+
+.noTradeSelected {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted, #6c7086);
+  padding: 16px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .filtersRow {
+    gap: 12px;
+  }
+
+  .filterToggle {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .content {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tradeDetails {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .tradeHeader {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .tradeInfo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filtersRow {
+    flex-wrap: wrap;
+  }
+
+  .exportButton {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .tradeInfo {
+    grid-template-columns: 1fr;
+  }
+
+  .statsRow {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .statsDivider {
+    display: none;
+  }
+}
+
+/* Commission details */
+.commissionDivider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--border-color, #313244);
+  margin: 4px 0;
+}
+
+.commissionValue {
+  color: #f9e2af;
+  font-weight: 600;
+}
+
+.commissionDetails {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 24px;
+}
+
+.commissionItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.commissionLabel {
+  font-size: 10px;
+  color: var(--text-muted, #6c7086);
+}
+
+.commissionAmount {
+  font-size: 11px;
+  color: #f9e2af;
+  font-weight: 500;
+}
+
+/* Trade header top row */
+.tradeHeaderTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Sequence badge (1/2, 2/2) */
+.sequenceBadge {
+  padding: 2px 6px;
+  background: rgba(137, 180, 250, 0.2);
+  border: 1px solid #89b4fa;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #89b4fa;
+  text-transform: uppercase;
+}
+
+/* Partial badge */
+.partialBadge {
+  padding: 2px 6px;
+  background: rgba(249, 226, 175, 0.2);
+  border: 1px solid #f9e2af;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #f9e2af;
+  text-transform: uppercase;
+}
+
+/* Group section */
+.groupDivider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #89b4fa, transparent);
+  margin: 8px 0;
+}
+
+.groupInfo {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(137, 180, 250, 0.08);
+  border: 1px solid rgba(137, 180, 250, 0.3);
+  border-radius: 6px;
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.groupTitle {
+  font-size: 10px;
+  font-weight: 700;
+  color: #89b4fa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.groupBadge {
+  padding: 2px 8px;
+  background: rgba(137, 180, 250, 0.2);
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #89b4fa;
+}
+
+.groupStats {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.groupStatItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.groupStatLabel {
+  font-size: 11px;
+  color: var(--text-muted, #6c7086);
+}
+
+.groupStatValue {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary, #cdd6f4);
+}
+
+.groupStatValue.positive {
+  color: #a6e3a1;
+}
+
+.groupStatValue.negative {
+  color: #f38ba8;
+}

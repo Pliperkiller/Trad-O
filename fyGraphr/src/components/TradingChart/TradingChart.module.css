@@ -1,0 +1,384 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color, #1a1a2e);
+  color: var(--text-color, #d1d4dc);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.container[data-theme="dark"] {
+  --bg-color: #1a1a2e;
+  --text-color: #d1d4dc;
+  --text-muted: #758696;
+  --border-color: #2a2a3e;
+  --toolbar-bg: #1a1a2e;
+  --button-bg: #2a2a3e;
+  --hover-bg: #3a3a4e;
+  --active-bg: #2196f3;
+}
+
+.container[data-theme="light"] {
+  --bg-color: #ffffff;
+  --text-color: #191919;
+  --text-muted: #787b86;
+  --border-color: #e1e3eb;
+  --toolbar-bg: #f8f9fa;
+  --button-bg: #f0f0f0;
+  --hover-bg: #e0e0e0;
+  --active-bg: #2196f3;
+}
+
+.chartArea {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sideToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 180px;
+  min-width: 180px;
+  padding: 8px;
+  background: var(--toolbar-bg);
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+}
+
+.chartsContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.mainChart {
+  flex: 1;
+  min-height: 300px;
+  position: relative;
+}
+
+.verticalLinesOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.verticalLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  padding: 0 4px;
+  margin-left: -4px;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  box-sizing: content-box;
+  /* El color y grosor se aplican via border-left inline */
+}
+
+.verticalLine:hover {
+  opacity: 0.7;
+}
+
+.verticalLine[data-dragging="true"],
+.verticalLine:active {
+  cursor: ew-resize;
+  opacity: 1;
+}
+
+/* Horizontal Lines Overlay */
+.horizontalLinesOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 50px; /* Evitar superponerse con la escala de precio */
+  bottom: 30px; /* Evitar superponerse con la escala de tiempo */
+  pointer-events: none;
+  z-index: 5;
+}
+
+.horizontalLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  padding: 6px 0;
+  margin-top: -6px;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  box-sizing: content-box;
+}
+
+.horizontalLine:hover {
+  opacity: 0.7;
+  background: rgba(255, 235, 59, 0.1);
+}
+
+.horizontalLine[data-dragging="true"],
+.horizontalLine:active {
+  cursor: ns-resize;
+  opacity: 1;
+  background: rgba(255, 235, 59, 0.15);
+}
+
+/* SVG Overlay para líneas de tendencia */
+.trendLinesOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.trendLine {
+  pointer-events: stroke;
+  cursor: pointer;
+  stroke-linecap: round;
+}
+
+.trendLine:hover {
+  filter: brightness(1.2);
+}
+
+.rectangle {
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.rectangle:hover {
+  filter: brightness(1.2);
+}
+
+/* Diagonal Lines Handles */
+.diagonalHandlesOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.diagonalHandle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #00E5FF;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  pointer-events: auto;
+  cursor: move;
+  transition: transform 0.1s;
+}
+
+.diagonalHandle:hover {
+  transform: scale(1.2);
+}
+
+.diagonalHandle:active {
+  transform: scale(1.1);
+  background: #4dd0e1;
+}
+
+.diagonalBody {
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+  min-width: 20px;
+  min-height: 20px;
+}
+
+.diagonalBody:hover {
+  background: rgba(0, 229, 255, 0.05);
+}
+
+.diagonalBody:active {
+  cursor: grabbing;
+  background: rgba(0, 229, 255, 0.1);
+}
+
+.loading,
+.error,
+.placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 10;
+}
+
+.loading {
+  background: var(--button-bg);
+  color: var(--text-color);
+}
+
+.error {
+  background: rgba(239, 83, 80, 0.2);
+  color: #ef5350;
+  border: 1px solid #ef5350;
+}
+
+.placeholder {
+  background: var(--button-bg);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.crosshairInfo {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  padding: 8px 12px;
+  background: var(--button-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: monospace;
+  color: var(--text-color);
+}
+
+/* OHLCV Display - TradingView style */
+.ohlcvDisplay {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 6px 10px;
+  background: rgba(26, 26, 46, 0.85);
+  border-radius: 4px;
+  z-index: 20;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace;
+  font-size: 12px;
+  backdrop-filter: blur(4px);
+}
+
+[data-theme="light"] .ohlcvDisplay {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.ohlcvItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ohlcvLabel {
+  color: var(--text-muted, #758696);
+  font-weight: 500;
+}
+
+.ohlcvValue {
+  color: var(--text-color, #d1d4dc);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ohlcvValue[data-positive="true"] {
+  color: #26a69a;
+}
+
+.ohlcvValue[data-negative="true"] {
+  color: #ef5350;
+}
+
+.pendingHint {
+  margin-top: 8px;
+  padding: 6px 8px;
+  background: var(--active-bg, #2196f3);
+  border-radius: 4px;
+  font-size: 10px;
+  color: #fff;
+  text-align: center;
+}
+
+/* Train/Test Split Overlay */
+.trainTestOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 50px; /* Evitar superponerse con la escala de precio */
+  bottom: 30px; /* Evitar superponerse con la escala de tiempo */
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+  /* GPU acceleration - crear capa de composición separada */
+  will-change: contents;
+  contain: layout style;
+}
+
+.trainArea {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(34, 197, 94, 0.08);
+  border-right: 2px dashed rgba(34, 197, 94, 0.5);
+  /* GPU acceleration */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.testArea {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(59, 130, 246, 0.08);
+  /* GPU acceleration */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.trainLabel,
+.testLabel {
+  position: absolute;
+  top: 8px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.trainLabel {
+  left: 8px;
+  background: rgba(34, 197, 94, 0.25);
+  color: #22c55e;
+}
+
+.testLabel {
+  right: 8px;
+  background: rgba(59, 130, 246, 0.25);
+  color: #3b82f6;
+}
+
+/* ML Indicators Loading */
+.mlLoadingIndicator {
+  padding: 8px 16px;
+  background: var(--toolbar-bg);
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+}

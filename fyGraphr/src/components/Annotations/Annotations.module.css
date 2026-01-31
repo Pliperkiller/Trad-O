@@ -1,0 +1,83 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  background: var(--toolbar-bg, #1a1a2e);
+  border-radius: 4px;
+}
+
+.toolButton {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--button-bg, #2a2a3e);
+  border: 1px solid var(--border-color, #3a3a4e);
+  border-radius: 4px;
+  color: var(--text-color, #d1d4dc);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.toolButton:hover {
+  background: var(--hover-bg, #3a3a4e);
+  border-color: var(--text-muted, #758696);
+}
+
+.toolButton.active {
+  background: var(--active-bg, #2196f3);
+  border-color: var(--active-bg, #2196f3);
+  color: #ffffff;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-color, #3a3a4e);
+  margin: 4px 0;
+}
+
+.clearButton {
+  width: 100%;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border-color, #3a3a4e);
+  border-radius: 4px;
+  color: var(--text-muted, #758696);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.clearButton:hover {
+  background: rgba(239, 83, 80, 0.15);
+  border-color: #ef5350;
+  color: #ef5350;
+}
+
+.deleteButton {
+  flex: 1;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border-color, #3a3a4e);
+  border-radius: 4px;
+  color: #ef5350;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.deleteButton:hover {
+  background: rgba(239, 83, 80, 0.2);
+  border-color: #ef5350;
+}

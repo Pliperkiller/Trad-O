@@ -1,0 +1,27 @@
+# Optimus - Dependencias para notebooks
+# Instalar con: pip install -r requirements.txt
+
+# Core
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Machine Learning
+scikit-learn>=1.2.0
+
+# Datos de mercado
+ccxt>=4.0.0
+
+# Visualización
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Jupyter
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Opcional: plotly para gráficos interactivos
+# plotly>=5.0.0
+
+# StrategyTrader (instalar desde el proyecto local)
+# pip install -e /home/denryoku/code/Trad-O/Trad-loop/StrategyTrader

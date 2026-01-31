@@ -1,0 +1,8 @@
+{
+  "symbol": "BTC-USD",
+  "interval": "15m",
+  "first_timestamp": "2025-11-21 00:00:00",
+  "last_timestamp": "2026-01-19 22:45:00",
+  "total_candles": 5672,
+  "last_updated": "2026-01-19T17:57:32.591995"
+}

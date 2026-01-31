@@ -1,0 +1,296 @@
+.chartMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-secondary, #1e1e2e);
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #313244);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 120px;
+}
+
+.label {
+  font-size: 11px;
+  color: var(--text-secondary, #a6adc8);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.select,
+.input {
+  padding: 8px 12px;
+  background: var(--bg-primary, #11111b);
+  border: 1px solid var(--border-color, #313244);
+  border-radius: 4px;
+  color: var(--text-primary, #cdd6f4);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.select:focus,
+.input:focus {
+  border-color: var(--accent-color, #89b4fa);
+}
+
+.select:disabled,
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Busqueda de simbolos */
+.symbolSearch {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  background: var(--bg-primary, #11111b);
+  border: 1px solid var(--border-color, #313244);
+  border-radius: 4px;
+  z-index: 100;
+  margin-top: 2px;
+}
+
+.dropdownItem {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-primary, #cdd6f4);
+}
+
+.dropdownItem:hover {
+  background: var(--bg-secondary, #1e1e2e);
+}
+
+.dropdownItem.selected {
+  background: var(--accent-color, #89b4fa);
+  color: var(--bg-primary, #11111b);
+}
+
+/* Botones de timeframe */
+.timeframeButtons {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.timeframeBtn {
+  padding: 6px 10px;
+  background: var(--bg-primary, #11111b);
+  border: 1px solid var(--border-color, #313244);
+  border-radius: 4px;
+  color: var(--text-secondary, #a6adc8);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.timeframeBtn:hover {
+  border-color: var(--accent-color, #89b4fa);
+  color: var(--text-primary, #cdd6f4);
+}
+
+.timeframeBtn.active {
+  background: var(--accent-color, #89b4fa);
+  border-color: var(--accent-color, #89b4fa);
+  color: var(--bg-primary, #11111b);
+}
+
+/* Boton de modo live */
+.liveBtn {
+  padding: 8px 16px;
+  background: var(--bg-primary, #11111b);
+  border: 1px solid var(--border-color, #313244);
+  border-radius: 4px;
+  color: var(--text-secondary, #a6adc8);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.liveBtn:hover {
+  border-color: var(--accent-color, #89b4fa);
+}
+
+.liveBtn.active {
+  background: #f38ba8;
+  border-color: #f38ba8;
+  color: var(--bg-primary, #11111b);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Acciones */
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.loadBtn {
+  padding: 10px 24px;
+  background: var(--accent-color, #89b4fa);
+  border: none;
+  border-radius: 4px;
+  color: var(--bg-primary, #11111b);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.loadBtn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.loadBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Botón Importar CSV */
+.importBtn {
+  padding: 10px 16px;
+  background: var(--surface-color, #313244);
+  border: 1px solid var(--border-color, #45475a);
+  border-radius: 4px;
+  color: var(--text-primary, #cdd6f4);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.importBtn:hover:not(:disabled) {
+  background: var(--surface-hover, #45475a);
+  border-color: var(--accent-color, #89b4fa);
+}
+
+.importBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Carga rapida */
+.quickLoad {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.quickLabel {
+  font-size: 11px;
+  color: var(--text-secondary, #a6adc8);
+}
+
+.quickBtn {
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--border-color, #313244);
+  border-radius: 4px;
+  color: var(--text-secondary, #a6adc8);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quickBtn:hover:not(:disabled) {
+  border-color: var(--accent-color, #89b4fa);
+  color: var(--text-primary, #cdd6f4);
+}
+
+.quickBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Estado */
+.status {
+  padding: 8px 12px;
+  background: var(--bg-primary, #11111b);
+  border-radius: 4px;
+  border-left: 3px solid var(--accent-color, #89b4fa);
+}
+
+.statusText {
+  font-size: 12px;
+  color: var(--text-secondary, #a6adc8);
+}
+
+/* Error */
+.error {
+  padding: 8px 12px;
+  background: rgba(243, 139, 168, 0.1);
+  border-radius: 4px;
+  border-left: 3px solid #f38ba8;
+  color: #f38ba8;
+  font-size: 12px;
+}
+
+/* Info del exchange */
+.exchangeInfo {
+  display: flex;
+  gap: 16px;
+  padding: 8px 12px;
+  background: var(--bg-primary, #11111b);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text-secondary, #a6adc8);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .field {
+    min-width: 100%;
+  }
+
+  .timeframeButtons {
+    justify-content: flex-start;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .quickLoad {
+    justify-content: center;
+  }
+}

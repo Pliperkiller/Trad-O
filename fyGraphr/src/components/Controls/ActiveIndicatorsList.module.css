@@ -1,0 +1,90 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  background: var(--toolbar-bg, #1a1a2e);
+  border-bottom: 1px solid var(--border-color, #2a2a3e);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--button-bg, #2a2a3e);
+  border: 1px solid var(--border-color, #3a3a4e);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.item[data-visible="false"] {
+  opacity: 0.5;
+}
+
+.colorDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.label {
+  color: var(--text-color, #d1d4dc);
+  font-family: monospace;
+  cursor: pointer;
+}
+
+.label:hover {
+  color: var(--accent-color, #2196F3);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+}
+
+.actionButton {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-muted, #758696);
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 2px;
+  padding: 0;
+}
+
+.actionButton:hover {
+  background: var(--hover-bg, #3a3a4e);
+  color: var(--text-color, #d1d4dc);
+}
+
+.actionButton:last-child:hover {
+  color: #ef5350;
+}
+
+.backtestItem {
+  border-color: rgba(255, 152, 0, 0.4);
+  background: rgba(255, 152, 0, 0.08);
+}
+
+.backtestBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  background: #ff9800;
+  border-radius: 3px;
+  flex-shrink: 0;
+}

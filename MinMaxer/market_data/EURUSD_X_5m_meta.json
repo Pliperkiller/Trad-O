@@ -1,0 +1,8 @@
+{
+  "symbol": "EURUSD=X",
+  "interval": "5m",
+  "first_timestamp": "2025-10-30 00:00:00",
+  "last_timestamp": "2026-01-21 06:20:00",
+  "total_candles": 16406,
+  "last_updated": "2026-01-21T01:24:34.093744"
+}

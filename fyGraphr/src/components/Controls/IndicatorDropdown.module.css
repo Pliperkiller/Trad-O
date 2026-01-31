@@ -1,0 +1,146 @@
+.container {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--button-bg, #2a2a3e);
+  border: 1px solid var(--border-color, #3a3a4e);
+  border-radius: 4px;
+  color: var(--text-color, #d1d4dc);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.trigger:hover {
+  background: var(--hover-bg, #3a3a4e);
+  border-color: var(--hover-border, #4a4a5e);
+}
+
+.trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chevron {
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1000;
+  min-width: 300px;
+  max-height: 400px;
+  display: flex;
+  flex-direction: column;
+  background: var(--dropdown-bg, #1a1a2e);
+  border: 1px solid var(--border-color, #3a3a4e);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.searchContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color, #3a3a4e);
+  background: var(--search-bg, #141425);
+}
+
+.searchIcon {
+  color: var(--text-muted, #758696);
+  flex-shrink: 0;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-color, #d1d4dc);
+  font-size: 13px;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted, #758696);
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted, #758696);
+  font-size: 13px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  text-align: left;
+}
+
+.item:hover {
+  background: var(--hover-bg, #2a2a3e);
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.itemName {
+  font-size: 13px;
+  color: var(--text-color, #d1d4dc);
+}
+
+.itemShort {
+  font-size: 11px;
+  color: var(--text-muted, #758696);
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.badgeOverlay {
+  background: rgba(33, 150, 243, 0.15);
+  color: #2196f3;
+}
+
+.badgePanel {
+  background: rgba(156, 39, 176, 0.15);
+  color: #9c27b0;
+}

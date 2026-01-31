@@ -1,0 +1,179 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: var(--bg-color, #1a1a2e);
+  border: 1px solid var(--border-color, #3a3a4e);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color, #3a3a4e);
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-color, #d1d4dc);
+}
+
+.closeButton {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-muted, #758696);
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.closeButton:hover {
+  background: var(--hover-bg, #2a2a3e);
+  color: var(--text-color, #d1d4dc);
+}
+
+.content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted, #758696);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.field input[type="number"] {
+  padding: 10px 12px;
+  background: var(--input-bg, #0d0d1a);
+  border: 1px solid var(--border-color, #3a3a4e);
+  border-radius: 4px;
+  color: var(--text-color, #d1d4dc);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.field input[type="number"]:focus {
+  border-color: var(--active-bg, #2196f3);
+}
+
+.colorInput {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.colorInput input[type="color"] {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.colorInput span {
+  font-family: monospace;
+  font-size: 14px;
+  color: var(--text-color, #d1d4dc);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px;
+  border-top: 1px solid var(--border-color, #3a3a4e);
+}
+
+.cancelButton,
+.saveButton {
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cancelButton {
+  background: transparent;
+  border: 1px solid var(--border-color, #3a3a4e);
+  color: var(--text-color, #d1d4dc);
+}
+
+.cancelButton:hover {
+  background: var(--hover-bg, #2a2a3e);
+}
+
+.saveButton {
+  background: var(--active-bg, #2196f3);
+  border: 1px solid var(--active-bg, #2196f3);
+  color: #ffffff;
+}
+
+.saveButton:hover {
+  background: #1976d2;
+  border-color: #1976d2;
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--text-muted, #758696);
+  margin-top: 2px;
+}
+
+.select {
+  padding: 10px 12px;
+  background: var(--input-bg, #0d0d1a);
+  border: 1px solid var(--border-color, #3a3a4e);
+  border-radius: 4px;
+  color: var(--text-color, #d1d4dc);
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.select:focus {
+  border-color: var(--active-bg, #2196f3);
+}
+
+.select option {
+  background: var(--bg-color, #1a1a2e);
+  color: var(--text-color, #d1d4dc);
+}

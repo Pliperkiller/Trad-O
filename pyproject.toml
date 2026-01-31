@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trad-o-cli"
+version = "0.1.0"
+description = "CLI for the Trad-O algorithmic trading framework"
+requires-python = ">=3.12"
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+trad = "cli.app:app"
+
+[tool.setuptools.packages.find]
+include = ["cli*"]

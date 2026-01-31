@@ -1,0 +1,8 @@
+{
+  "symbol": "AAPL",
+  "interval": "15m",
+  "first_timestamp": "2025-10-23 09:30:00",
+  "last_timestamp": "2026-01-20 15:45:00",
+  "total_candles": 1536,
+  "last_updated": "2026-01-21T01:23:26.311446"
+}

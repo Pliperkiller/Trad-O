@@ -1,0 +1,150 @@
+import { useEffect, useRef } from 'react';
+import {
+  createChart,
+  LineSeries,
+  type IChartApi,
+  type ISeriesApi,
+  type LineData,
+  type Time,
+  ColorType,
+} from 'lightweight-charts';
+import type { ThemeColors, IndicatorResult } from '../../types';
+import styles from './IndicatorPanels.module.css';
+
+interface TimeRange {
+  from: Time;
+  to: Time;
+}
+
+interface CMFPanelProps {
+  data: IndicatorResult[];
+  color?: string;
+  theme: ThemeColors;
+  height?: number;
+  visibleTimeRange?: TimeRange | null;
+  onVisibleTimeRangeChange?: (range: TimeRange | null) => void;
+}
+
+export function CMFPanel({
+  data,
+  color = '#607D8B',
+  theme,
+  height = 150,
+  visibleTimeRange,
+  onVisibleTimeRangeChange,
+}: CMFPanelProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<IChartApi | null>(null);
+  const seriesRef = useRef<ISeriesApi<'Line'> | null>(null);
+  const zeroLineRef = useRef<ISeriesApi<'Line'> | null>(null);
+  const isUpdatingRange = useRef(false);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+
+    const chart = createChart(containerRef.current, {
+      height,
+      layout: {
+        background: { type: ColorType.Solid, color: theme.background },
+        textColor: theme.text,
+      },
+      grid: {
+        vertLines: { color: theme.grid },
+        horzLines: { color: theme.grid },
+      },
+      rightPriceScale: {
+        borderColor: theme.grid,
+        scaleMargins: { top: 0.1, bottom: 0.1 },
+      },
+      timeScale: {
+        visible: false,
+      },
+      crosshair: {
+        horzLine: { visible: false },
+        vertLine: { visible: false },
+      },
+    });
+
+    // Linea de cero
+    const zeroLine = chart.addSeries(LineSeries, {
+      color: 'rgba(128, 128, 128, 0.5)',
+      lineWidth: 1,
+      lineStyle: 2,
+      priceLineVisible: false,
+      lastValueVisible: false,
+    });
+    zeroLineRef.current = zeroLine;
+
+    // Serie CMF
+    const cmfSeries = chart.addSeries(LineSeries, {
+      color,
+      lineWidth: 2,
+      priceLineVisible: false,
+      lastValueVisible: true,
+    });
+
+    chartRef.current = chart;
+    seriesRef.current = cmfSeries;
+
+    if (onVisibleTimeRangeChange) {
+      chart.timeScale().subscribeVisibleTimeRangeChange((range) => {
+        if (!isUpdatingRange.current && range) {
+          onVisibleTimeRangeChange({ from: range.from as Time, to: range.to as Time });
+        }
+      });
+    }
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      const { width } = entries[0].contentRect;
+      chart.applyOptions({ width });
+    });
+    resizeObserver.observe(containerRef.current);
+
+    return () => {
+      resizeObserver.disconnect();
+      chart.remove();
+    };
+  }, [theme, height, onVisibleTimeRangeChange]);
+
+  useEffect(() => {
+    if (data.length > 0) {
+      const times = data.map((d) => d.time);
+
+      if (zeroLineRef.current) {
+        zeroLineRef.current.setData(times.map((t) => ({ time: t, value: 0 })) as LineData[]);
+      }
+    }
+  }, [data]);
+
+  useEffect(() => {
+    if (seriesRef.current && data.length > 0) {
+      seriesRef.current.setData(data as LineData[]);
+    }
+  }, [data]);
+
+  useEffect(() => {
+    if (seriesRef.current) {
+      seriesRef.current.applyOptions({ color });
+    }
+  }, [color]);
+
+  useEffect(() => {
+    if (chartRef.current && visibleTimeRange) {
+      isUpdatingRange.current = true;
+      chartRef.current.timeScale().setVisibleRange({
+        from: visibleTimeRange.from,
+        to: visibleTimeRange.to,
+      });
+      setTimeout(() => {
+        isUpdatingRange.current = false;
+      }, 50);
+    }
+  }, [visibleTimeRange]);
+
+  return (
+    <div className={styles.panel}>
+      <div className={styles.label}>CMF</div>
+      <div ref={containerRef} className={styles.chart} />
+    </div>
+  );
+}

@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+*.whl
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# ML Models (large binary files)
+*.joblib
+
+# Data files
+*.csv
+*.pkl
+*.parquet
+data_cache/
+downloads/
+Optimus/candlesticks/
+MinMaxer/downloads/
+Trad-loop/StrategyTrader/cache-downloads/
+
+# Node.js
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Playground (experimental notebooks and data)
+playground/
+
+# Proprietary trading strategies
+Trad-loop/StrategyTrader/strategytrader/strategy/strategies/
+!Trad-loop/StrategyTrader/strategytrader/strategy/strategies/__init__.py
+
+# Logs
+*.log
+/tmp/*.log
+
+# Environment
+.env
+.env.*
